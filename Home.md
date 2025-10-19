@@ -5,7 +5,7 @@
 
 This repository provides ROS 2 integration for Space Teams PRO as well as an example navigation algorithm for the Competition.
 
-## Overview
+# Overview
 
 Space Teams PRO communicates with ROS 2 through a Python script using `roslibpy`, which interfaces with the ROS 2 ecosystem via `rosbridge_server`. This repository provides:
 
@@ -14,7 +14,7 @@ Space Teams PRO communicates with ROS 2 through a Python script using `roslibpy`
 - Setup scripts for easy installation and configuration
 - Bridge setup for ST PRO ↔ ROS 2 communication
 
-## Prerequisites
+# Prerequisites
 
 We are only officially supporting `Windows 11` with `Ubuntu 22.04` / `ROS2 Humble` running in `WSL2` for this competition.
 
@@ -29,7 +29,7 @@ There may be other configurations that also work, possibly with a different linu
     - Follow all of the steps in the tutorial and make sure you install ROS Dev tools as well.
 - **Python**: Python 3.9+
 
-## Quick Start
+# Quick Start
 
 ### 1. Clone the Repository
 
@@ -98,7 +98,7 @@ ros2 run space_teams_python example_client
 
 Note: The image receiver is now automatically launched when you start the ROS bridge using the launch file in step 3.
 
-## Repository Structure
+# Repository Structure
 
 ```
 SpaceTeamsROS/
@@ -189,7 +189,7 @@ This service accepts a (ASCII) string message and returns a success status. Used
 | `/CameraDepth` | `sensor_msgs/Image` | Depth camera feed from rover (published by STP) |
 
 
-## Development
+# Development
 
 <!-- ### Adding New Services
 
@@ -208,7 +208,7 @@ This service accepts a (ASCII) string message and returns a success status. Used
    source install/setup.bash
    ``` -->
 
-### Adding Your Custom Nodes to the Launch File
+## Adding Your Custom Nodes to the Launch File
 
 You can add your own nodes to the launch file to have them start automatically with the rosbridge server and image client. This is useful for your custom rover controllers or any other nodes you want to run alongside the core components.
 
@@ -260,7 +260,7 @@ Run the launch file as normal, and your custom node will start alongside the ros
 ros2 launch space_teams_python rosbridge_image_client.launch.py
 ```
 
-### Adding New Nodes to setup.py
+## Adding New Nodes to setup.py
 
 When you create a new Python node for your ROS 2 package, you need to register it in `setup.py` to make it available via the `ros2 run` command. This is crucial for making your nodes discoverable and executable within the ROS 2 ecosystem.
 
@@ -333,7 +333,7 @@ Once built and sourced, you can run your node with:
 ros2 run space_teams_python your_node_name
 ```
 
-### Creating your own client
+## Creating your own client
 
 #### 1. Set up your Python ROS 2 node
 
@@ -590,7 +590,7 @@ Space Teams PRO also provides a depth camera feed that allows you to access dist
 - The depth data provides crucial information for autonomous navigation and terrain analysis
 - You can extend the image client to save images, run ML models, or visualize results
 
-## Troubleshooting
+# Troubleshooting
 
 ### ROS 2 Not Found
 
@@ -658,14 +658,14 @@ This package supports ROS 2 distributions that include `rosbridge_server`:
 - **ROS 2 Jazzy** (LTS)
 - **ROS 2 Rolling** (Latest)
 
-## Competition Notes
+# Competition Notes
 
 This repository serves as a starting template for Space Teams University competition participants. The service definitions and examples will be expanded and modified throughout the competition development process.
 
-## License
+# License
 
 Apache License 2.0
 
-## Support
+# Support
 
 For questions specific to Space Teams PRO, refer to the competition documentation. For ROS 2 issues, consult the [ROS 2 documentation](https://docs.ros.org/en/humble/).
