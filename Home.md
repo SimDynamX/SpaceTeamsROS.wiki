@@ -58,7 +58,7 @@ This script will:
 
 ### 3. Start the ROS Bridge
 
-In a new terminal, source the environment and Build the python package
+In a new terminal, source the environment and build the python package
 
 ```bash
 source install/setup.bash
@@ -86,13 +86,9 @@ The example client demonstrates how to use various rover control services like s
 
 Ensure you're in the `SpaceTeamsROS` directory.
 
-Source your workspace
+Source the environment and build the python package
 ```bash
 source install/setup.bash
-```
-
-(Re)build the python package
-```bash
 colcon build --packages-select space_teams_python
 ```
 
