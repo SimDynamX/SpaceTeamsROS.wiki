@@ -97,7 +97,7 @@ Run the example client
 ros2 run space_teams_python example_client
 ```
 
-Note: The image receiver is now automatically launched when you start the ROS bridge using the launch file in step 3.
+> Note: The `image_client` node is now automatically launched when you start the ROS bridge using the launch file in step 3.
 
 # Repository Structure
 
