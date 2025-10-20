@@ -456,39 +456,6 @@ Use the service methods to create your navigation algorithm. The example client 
 - Applies proportional steering control
 - Adjusts speed based on proximity and heading error
 
-## Available Services
-
-Space Teams PRO provides the following ROS 2 services for rover control and telemetry:
-
-### Control Services
-
-| Service Name   | Type  | Description                  | Input Range                                 |
-|---------------|-------|------------------------------|---------------------------------------------|
-| `Steer`       | Float | Controls rover steering      | -1.0 to 1.0 (negative = left, positive = right) |
-| `Accelerator` | Float | Controls rover acceleration  | 0.0 to 1.0 (0 = no acceleration, 1 = full throttle) |
-| `Brake`       | Float | Controls rover braking       | 0.0 to 1.0 (0 = no brake, 1 = full brake)   |
-
-### Telemetry Services
-
-| Service Name   | Type     | Description                   | Response Fields                |
-|---------------|----------|-------------------------------|-------------------------------|
-| `Location`  | geometry_msgs/Point | Rover's current position (topic) | `x`, `y`, `z` coordinates      |
-| `Rotation`  | geometry_msgs/Quaternion | Rover's current orientation (topic) | `x`, `y`, `z`, `w` quaternion components |
-
-### Logging Service
-
-| Service Name   | Type   | Description                  | Usage                        |
-|---------------|--------|------------------------------|------------------------------|
-| `log_message`  | String | Sends log messages to Space Teams PRO | Use for debugging and status reporting |
-
-### Service Response Format
-
-All services return a boolean `success` field in addition to their specific data:
-- `true`: Service call was successful
-- `false`: Service call failed or encountered an error
-
-Example usage patterns are demonstrated in the `example_client.py` file, which implements a complete navigation algorithm using these services.
-
 ## Camera Features
 
 Space Teams PRO provides both RGB and depth camera feeds via ROS 2 image topics, allowing you to access and process real-time images and depth data from the rover's onboard cameras. This is useful for computer vision, 3D mapping, navigation, and debugging.
