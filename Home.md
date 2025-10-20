@@ -58,10 +58,15 @@ This script will:
 
 ### 3. Start the ROS Bridge
 
-In a new terminal, start the rosbridge server using the launch file:
+In a new terminal, source the environment and Build the python package
 
 ```bash
 source install/setup.bash
+colcon build --packages-select space_teams_python
+```
+
+Then start the rosbridge server using the launch file:
+```bash
 ros2 launch space_teams_python rosbridge_image_client.launch.py
 ```
 
@@ -86,7 +91,7 @@ Source your workspace
 source install/setup.bash
 ```
 
-Build the python package
+(Re)build the python package
 ```bash
 colcon build --packages-select space_teams_python
 ```
