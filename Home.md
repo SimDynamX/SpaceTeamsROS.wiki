@@ -178,7 +178,6 @@ This service accepts a (ASCII) string message and returns a success status. Used
 
 | Service Name | Service Type | Description |
 |--------------|--------------|-------------|
-| `/ChangeFOV` | `space_teams_definitions/Float` | Sets camera field of view (40.0 to 80.0 degrees) |
 | `/ChangeExposure` | `space_teams_definitions/Float` | Sets camera exposure in Exposure Value (5.0 to 20.0) |
 
 ### Topics
