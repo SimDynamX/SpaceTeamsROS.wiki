@@ -185,9 +185,15 @@ This service accepts a (ASCII) string message and returns a success status. Used
 | Topic Name | Message Type | Description |
 |------------|--------------|-------------|
 | `/CoreSamplingComplete` | `geometry_msgs/Point` | Published when core sampling is completed |
-| `/camera/image_raw` | `sensor_msgs/Image` | RGB camera feed from rover (published by STP) |
-| `/camera/depth/image_raw` | `sensor_msgs/Image` | Depth camera feed from rover (published by STP) |
-
+| `/camera/image_raw` | `sensor_msgs/Image` | RGB camera feed from rover |
+| `/camera/depth/image_raw` | `sensor_msgs/Image` | Depth camera feed from rover |
+| `/LocationMarsFrame` | `geometry_msgs/Point` | Rover location in the mars frame |
+| `/VelocityMarsFrame` | `geometry_msgs/Point` | Rover velocityin the mars frame |
+| `/LocationMarsFrame` | `geometry_msgs/Point` | Rover location in the mars frame |
+| `/RotationMarsFrame` | `geometry_msgs/Quaternion` | Rover Rotation in the local frame |
+| `/VelocityLocalFrame` | `geometry_msgs/Point` | Rover velocityin the local frame |
+| `/LocationLocalFrame` | `geometry_msgs/Point` | Rover location in the local frame |
+| `/RotationLocalFrame` | `geometry_msgs/Quaternion` | Rover Rotation in the local frame |
 
 # Development
 
@@ -250,14 +256,6 @@ After adding your node to the launch file, rebuild your package:
 ```bash
 colcon build --packages-select space_teams_python
 source install/setup.bash
-```
-
-#### 4. Launch with Your Custom Node
-
-Run the launch file as normal, and your custom node will start alongside the rosbridge server and image client:
-
-```bash
-ros2 launch space_teams_python rosbridge_image_client.launch.py
 ```
 
 ## Adding New Nodes to setup.py
@@ -366,7 +364,6 @@ class YourRoverController(Node):
         self.core_sample_client = self.create_client(Float, 'CoreSample')
         
         # Create service clients for camera control
-        self.change_fov_client = self.create_client(Float, 'ChangeFOV')
         self.change_exposure_client = self.create_client(Float, 'ChangeExposure')
         
         # Create subscribers for topics
@@ -384,7 +381,6 @@ class YourRoverController(Node):
             (self.reverse_client, 'Reverse'),
             (self.brake_client, 'Brake'),
             (self.core_sample_client, 'CoreSample'),
-            (self.change_fov_client, 'ChangeFOV'),
             (self.change_exposure_client, 'ChangeExposure')
         ]:
             while not client.wait_for_service(timeout_sec=1.0):
@@ -433,12 +429,6 @@ def take_core_sample(self):
     request = Float.Request()
     request.data = 1.0  # The value doesn't matter for this service
     future = self.core_sample_client.call_async(request)
-    return future
-
-def set_camera_fov(self, fov):
-    request = Float.Request()
-    request.data = max(40.0, min(80.0, fov))  # Clamp between 40 and 80 degrees
-    future = self.change_fov_client.call_async(request)
     return future
 
 def set_camera_exposure(self, exposure):
