@@ -80,24 +80,27 @@ This will:
 
 The example client demonstrates how to use various rover control services like steering, acceleration, braking, and taking core samples.
 
-- Make sure that rosbridge is still running
+- Make sure that rosbridge is still running.
 - Start the Competition sim in Space Teams PRO.
-- After choosing a role in STP, open up another WSL terminal to run the example client:
+  - From the menu, go `Sim`->`User-Made Sims`->Select `Repos/STU3-Sim/SIM_COMPETITION.simconf`
+  - `Confirm`
+  
+  <img width="2327" height="696" alt="image" src="https://github.com/user-attachments/assets/d07e88f3-be7f-4534-bdd6-ae94479e0e7f" />
 
-Ensure you're in the `SpaceTeamsROS` directory.
-
-Source the environment and build the python package
+  - Choose a role and start the sim.
+- Ensure the `image_client` is receiving images; there should be messages from it mentioning `FPS`.
+- Use another WSL terminal to run the example client
+- Ensure you're in the `SpaceTeamsROS` directory.
+- Source the environment and build the python package:
 ```bash
 source install/setup.bash
 colcon build --packages-select space_teams_python
 ```
 
-Run the example client
+- Run the example client:
 ```bash
 ros2 run space_teams_python example_client
 ```
-
-> Note: The `image_client` node is now automatically launched when you start the ROS bridge using the launch file in step 3.
 
 # Repository Structure
 
