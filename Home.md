@@ -58,7 +58,7 @@ This script will:
 
 ### 3. Start the ROS Bridge
 
-In a new terminal, source the environment and build the python package
+In a freshly started terminal, source the environment and build the python package
 
 ```bash
 source install/setup.bash
